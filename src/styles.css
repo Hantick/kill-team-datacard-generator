@@ -328,3 +328,84 @@
 .card-preview.portrait img {
   width: min(100%, 300px);
 }
+
+.seo-guide {
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  color: #e6e8eb;
+}
+
+.seo-guide-title {
+  color: #fff;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.seo-team-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seo-team-list button {
+  color: rgb(240 89 33);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seo-faq-toggle {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.seo-faq-toggle summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.seo-faq-toggle summary::-webkit-details-marker {
+  display: none;
+}
+
+.seo-faq-toggle summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 6px;
+  color: rgb(240 89 33);
+}
+
+.seo-faq-toggle[open] summary::before {
+  content: '▾';
+}
+
+.seo-faq {
+  margin: 8px 0 0;
+}
+
+.seo-faq div + div {
+  margin-top: 10px;
+}
+
+.seo-faq dt {
+  font-weight: 600;
+}
+
+.seo-faq dd {
+  margin: 2px 0 0;
+  color: #cbd0d6;
+}
+
+.seo-faq a {
+  color: rgb(240 89 33);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.seo-faq a:hover {
+  text-decoration: underline;
+}

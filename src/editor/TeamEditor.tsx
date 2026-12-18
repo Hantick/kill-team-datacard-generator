@@ -16,6 +16,7 @@ import { PrintModeProvider } from './printMode';
 import { cardLabel } from './previewDatacard';
 import { unitLabel } from './previewUnit';
 import { SampleTeamLink } from './SampleTeamLink';
+import { SeoGuide } from '../seo/SeoGuide';
 import { TeamFormProvider, useTeamForm, useTeamFormContext } from './teamForm';
 import { UnitFields } from './UnitFields';
 import { useTeamDraft } from './useTeamDraft';
@@ -74,16 +75,19 @@ function ReadyEditor({ initialValues }: { initialValues: Team }) {
             </Alert>
           )}
 
-          <TeamNameField
-            placeholder="Select a kill team or type your own"
-            data={[...KILL_TEAMS]}
-            maxDropdownHeight={280}
-          />
+          <div id="team-name">
+            <TeamNameField
+              placeholder="Select a kill team or type your own"
+              data={[...KILL_TEAMS]}
+              maxDropdownHeight={280}
+            />
+          </div>
           <ArchetypesField />
           <OperativesField path="operatives" />
           <TeamTabs collapseKey={collapseKey} />
         </Stack>
       </Container>
+      <SeoGuide />
       </PrintModeProvider>
     </TeamFormProvider>
   );

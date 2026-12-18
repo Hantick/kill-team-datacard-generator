@@ -1,11 +1,7 @@
 import { Anchor, Container, Group, Stack, Text, Title } from '@mantine/core';
 import headerBackgroundUrl from '../official images/header-background.jpg';
-
-const NAME = 'Kill Team Datacard Print';
-const DESCRIPTION =
-  'Build a Kill Team roster and export printable datacards for operatives, faction rules, ploys, and equipment. '
-  + 'It creates cards in TCG size. '
-  + 'Load or save a JSON team file, add portraits, and print at actual size.';
+import { BANNER_DESCRIPTION, BANNER_NAME, UNOFFICIAL } from '../seo/copy';
+import { FaqSection } from '../seo/FaqSection';
 
 /** Full-width intro: operative-card name header, then what the editor does. */
 export function EditorBanner() {
@@ -17,7 +13,7 @@ export function EditorBanner() {
       >
         <Container size="xl">
           <Title order={1} className="editor-banner-title">
-            {NAME}{' '}
+            {BANNER_NAME}{' '}
             <span className="editor-banner-name-end">
               Generator
               <span className="editor-banner-icon" aria-hidden="true" />
@@ -51,10 +47,11 @@ export function EditorBanner() {
       </div>
       <Container size="xl" py="md">
         <Stack gap="xs" align="flex-start">
-          <Text size="sm" ta="left">{DESCRIPTION}</Text>
+          <Text size="sm" ta="left">{BANNER_DESCRIPTION}</Text>
           <Text size="xs" c="dimmed" ta="left">
-            Unofficial fan tool, not affiliated with Games Workshop.
+            {UNOFFICIAL}
           </Text>
+          <FaqSection />
         </Stack>
       </Container>
     </header>
