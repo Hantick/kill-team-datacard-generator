@@ -1,3 +1,7 @@
+## Buy me a coffee or beer 🍻
+<a href="https://paypal.me/hantick" target="_blank" rel="noopener noreferrer">
+    <img src="https://www.paypalobjects.com/marketing/web/logos/paypal-mark-color.svg" alt="PayPal" height="40"></a>
+
 # Kill Team Datacard Print Generator
 
 Editor for Kill Team datacards. Build a roster, then export printable cards for operatives, faction rules,
