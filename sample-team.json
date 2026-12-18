@@ -1,0 +1,259 @@
+{
+  "_instructions": [
+    "Read these notes, then fill in the team below from the Kill Team rules you were given.",
+    "Ashen Warden is a made-up example. It only shows the format. Replace every name, number, and piece of text.",
+
+    "Reply with only the JSON. Leave out _instructions. Use double quotes. Do not add comments or trailing commas.",
+    "Keep the same keys, spelled the same way. The only extra key you may add is _missing.",
+    "Use [] for an empty list and \"\" for empty text. Do not use null.",
+    "Include every operative, weapon, rule, ploy, and equipment item from the rules, in the same order.",
+
+    "Copy names and rules text exactly. Do not shorten them, reword them, or fill gaps from memory.",
+    "If a value is missing, do not guess. Use \"\" for text, [] for a list, 0 for a number, and 6 for save or hit. Then add _missing, for example [\"units: Warden Scout: baseSize\"]. Leave _missing out if nothing is missing.",
+
+    "Write numbers without units or quotes. Save 3+ is 3, Hit 4+ is 4, Move 6\" is 6, 1AP is 1, and a 32mm base is 32. Damage 3/4 is { \"normal\": 3, \"crit\": 4 }.",
+
+    "teamName is the team's name. Copy that same name into teamName on every faction rule, ploy, and equipment card.",
+    "archetypes lists the team's archetypes, one per entry.",
+
+    "units has one entry for each operative card. Use the same operative name everywhere.",
+    "Leave units.image as \"\". Pictures are added later in the app.",
+    "units.types lists the keywords on the card, including the faction keyword and the operative's own keyword.",
+    "units.baseSize is the base diameter in mm. For an oval base, use the longer side.",
+    "units.weapons has one entry for each weapon profile. type is \"ranged\" or \"melee\". If a weapon has more than one profile, add one entry for each, such as \"Ember rifle (focused)\" and \"Ember rifle (sweeping)\".",
+    "units.weapons.wr lists weapon rules, with their values, such as [\"Range 8\\\"\", \"Piercing 1\"]. Use [] when there are none. Do not use \"-\".",
+    "units.abilities are card rules with no AP cost. If the card explains a special weapon rule, put that explanation here too, using the same name as in wr.",
+    "units.activatedAbilities are actions with an AP cost. effects is what the action does. restrictions is when it cannot be used.",
+
+    "operatives is how the kill team is chosen. Use one entry for each group that has its own selection line.",
+    "operatives.criteria is that selection line and any limits that go with it.",
+    "operatives.operativeSelections.operative must match a units.name exactly, including capital letters and spaces.",
+    "operatives.operativeSelections.options lists the weapon choices. Each entry is one full choice, such as \"Ember pistol and warding blade\". Use [] when there is no choice. Do not add \"with one of the following options:\". The app adds that.",
+
+    "factionRules, strategyPloys, firefightPloys, and equipment each have one entry per card. type must be \"factionRule\", \"strategyPloy\", \"firefightPloy\", or \"factionEquipment\". Put only the faction's own equipment here, not universal equipment.",
+    "flavorText is the story text, or \"\" if there is none. description is the rules text.",
+    "If a faction rule, ploy, or equipment card gives an action with an AP cost, keep the whole action in description.",
+
+    "In rules text, \\n starts a new paragraph, a line starting with \"- \" is a bullet, and **text** is bold. Do not use other markup.",
+    "Use \\n only between paragraphs and bullets. If a sentence is broken across lines, join those lines with a space.",
+    "Write the team's keyword in capitals where the rules do. Do not put ** around it.",
+    "Write a quote inside text as \\\". For example, 6 inches is 6\\\".",
+
+    "Before you answer, check that the JSON is valid, every chosen operative matches a unit name, every teamName is the same, save and hit are from 1 to 6, and no Ashen Warden example text is left."
+  ],
+  "teamName": "Ashen Warden",
+  "archetypes": ["Security", "Recon"],
+  "operatives": [
+    {
+      "criteria": "1 ASHEN WARDEN operative selected from the following list:",
+      "operativeSelections": [
+        {
+          "operative": "Warden Captain",
+          "options": [
+            "Ember pistol and warding blade",
+            "Ember rifle and fists"
+          ]
+        }
+      ]
+    },
+    {
+      "criteria": "5 ASHEN WARDEN operatives selected from the following list:\nOther than WARDEN SCOUT operatives, your kill team can only include each operative on this list once.",
+      "operativeSelections": [
+        {
+          "operative": "Warden Lorekeeper",
+          "options": []
+        },
+        {
+          "operative": "Warden Scout",
+          "options": ["Short bow and fists"]
+        }
+      ]
+    }
+  ],
+  "factionRules": [
+    {
+      "teamName": "Ashen Warden",
+      "type": "factionRule",
+      "name": "Smouldering Resolve",
+      "flavorText": "The wardens keep their watch long after the fires have died.",
+      "description": "At the start of each turning point, select one of the following for friendly ASHEN WARDEN operatives to have until the end of that turning point:\n- **Kindled:** Add 1\" to their Move stat.\n- **Banked:** Once per activation, you can re-roll one of their defence dice."
+    },
+    {
+      "teamName": "Ashen Warden",
+      "type": "factionRule",
+      "name": "Cinder Walk",
+      "flavorText": "",
+      "description": "Once per turning point, a friendly ASHEN WARDEN operative can perform the following unique action.\n**CINDER WALK (1AP):** Remove this operative from the killzone and set it up again within 6\" of its previous location.\nAn operative cannot perform this action while within control range of an enemy operative."
+    }
+  ],
+  "units": [
+    {
+      "name": "Warden Captain",
+      "image": "",
+      "apl": 3,
+      "move": 6,
+      "save": 3,
+      "wounds": 14,
+      "weapons": [
+        {
+          "type": "ranged",
+          "name": "Ember pistol",
+          "atk": 4,
+          "hit": 3,
+          "dmg": { "normal": 3, "crit": 5 },
+          "wr": ["Range 8\"", "Piercing 1"]
+        },
+        {
+          "type": "ranged",
+          "name": "Ember rifle (focused)",
+          "atk": 4,
+          "hit": 3,
+          "dmg": { "normal": 4, "crit": 5 },
+          "wr": ["Heavy (Dash only)", "Lethal 5+"]
+        },
+        {
+          "type": "ranged",
+          "name": "Ember rifle (sweeping)",
+          "atk": 5,
+          "hit": 3,
+          "dmg": { "normal": 2, "crit": 3 },
+          "wr": ["Torrent 1\""]
+        },
+        {
+          "type": "melee",
+          "name": "Warding blade",
+          "atk": 5,
+          "hit": 3,
+          "dmg": { "normal": 4, "crit": 6 },
+          "wr": ["Balanced", "Scorch"]
+        },
+        {
+          "type": "melee",
+          "name": "Fists",
+          "atk": 4,
+          "hit": 3,
+          "dmg": { "normal": 3, "crit": 4 },
+          "wr": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Steady Command",
+          "effect": "Once per turning point, when you use a firefight ploy on this operative, that ploy costs you 0CP."
+        },
+        {
+          "name": "Scorch",
+          "effect": "Whenever this operative inflicts damage with a critical success using this weapon, the enemy operative cannot perform the Dash action during its next activation."
+        }
+      ],
+      "activatedAbilities": [
+        {
+          "name": "Rallying Flame",
+          "cost": 1,
+          "effects": [
+            "Select one other friendly ASHEN WARDEN operative visible to and within 6\" of this operative.",
+            "Until the end of that operative's next activation, add 1 to its APL stat."
+          ],
+          "restrictions": [
+            "This operative cannot perform this action while within control range of an enemy operative."
+          ]
+        }
+      ],
+      "types": ["Ashen Warden", "Emberfolk", "Leader", "Warden Captain"],
+      "baseSize": 40
+    },
+    {
+      "name": "Warden Lorekeeper",
+      "image": "",
+      "apl": 2,
+      "move": 6,
+      "save": 4,
+      "wounds": 10,
+      "weapons": [
+        {
+          "type": "melee",
+          "name": "Ash staff",
+          "atk": 4,
+          "hit": 4,
+          "dmg": { "normal": 3, "crit": 4 },
+          "wr": ["Stun"]
+        }
+      ],
+      "abilities": [],
+      "activatedAbilities": [
+        {
+          "name": "Mend",
+          "cost": 1,
+          "effects": [
+            "Select one friendly ASHEN WARDEN operative within this operative's control range to regain up to D3+1 lost wounds."
+          ],
+          "restrictions": []
+        }
+      ],
+      "types": ["Ashen Warden", "Emberfolk", "Warden Lorekeeper"],
+      "baseSize": 32
+    },
+    {
+      "name": "Warden Scout",
+      "image": "",
+      "apl": 2,
+      "move": 7,
+      "save": 4,
+      "wounds": 9,
+      "weapons": [
+        {
+          "type": "ranged",
+          "name": "Short bow",
+          "atk": 4,
+          "hit": 4,
+          "dmg": { "normal": 2, "crit": 4 },
+          "wr": ["Silent"]
+        },
+        {
+          "type": "melee",
+          "name": "Fists",
+          "atk": 3,
+          "hit": 4,
+          "dmg": { "normal": 2, "crit": 3 },
+          "wr": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Light-footed",
+          "effect": "Whenever this operative is climbing, treat the vertical distance as 2\"."
+        }
+      ],
+      "activatedAbilities": [],
+      "types": ["Ashen Warden", "Emberfolk", "Warden Scout"],
+      "baseSize": 28
+    }
+  ],
+  "strategyPloys": [
+    {
+      "teamName": "Ashen Warden",
+      "type": "strategyPloy",
+      "name": "Hold the Embers",
+      "flavorText": "A warden gives ground only when there is none left to give.",
+      "description": "Whenever an operative is shooting a friendly ASHEN WARDEN operative that is within 3\" of an objective marker, you can re-roll one of your defence dice."
+    }
+  ],
+  "firefightPloys": [
+    {
+      "teamName": "Ashen Warden",
+      "type": "firefightPloy",
+      "name": "Last Spark",
+      "flavorText": "Even a dying coal can start a blaze.",
+      "description": "Use this firefight ploy when a friendly ASHEN WARDEN operative is incapacitated. Before it is removed from the killzone, it can perform a free **Dash** action."
+    }
+  ],
+  "equipment": [
+    {
+      "teamName": "Ashen Warden",
+      "type": "factionEquipment",
+      "name": "Soot Cloaks",
+      "flavorText": "Woven from the remains of old campfires.",
+      "description": "Once per turning point, when an operative more than 6\" away is shooting a friendly ASHEN WARDEN operative, you can retain one cover save as a critical success instead."
+    }
+  ]
+}

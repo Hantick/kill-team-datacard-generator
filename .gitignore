@@ -1,0 +1,4 @@
+node_modules
+dist
+# Unused leftover scans. The site only uses the three named textures.
+src/official images/[0-9]*
