@@ -1,5 +1,7 @@
 # Kill Team Datacard Print Generator
 
+Use the generator at [hantick.github.io/kill-team-datacard-generator](https://hantick.github.io/kill-team-datacard-generator/).
+
 Editor for Kill Team datacards. Build a roster, then export printable cards for operatives, faction rules,
 ploys, and equipment. Cards are TCG size, 63 × 88 mm. A team is loaded from and saved to a single JSON file,
 images included. It runs entirely in the browser, so teams and images are never uploaded.
@@ -28,6 +30,7 @@ npm run build    # type-check and build to dist/
 | `src/icons/` | Icons printed on the cards, matched to the official datacard symbols |
 | `src/official images/` | Operative card textures: the card background, the header, and the portrait well |
 | `src/theme.ts`, `src/styles.css` | Colours and component defaults |
+| `public/share.jpg` | Preview image for shared links |
 | `sample-team.json` | Made-up team with instructions for an LLM, see below |
 | `.github/workflows/deploy.yml` | Publishes the site, see below |
 
@@ -67,7 +70,8 @@ and leaves it out when the team is saved.
 
 ## Publishing
 
-The source is at [Hantick/Kill-Team-Datacard-Generator](https://github.com/Hantick/Kill-Team-Datacard-Generator).
+The live site is [hantick.github.io/kill-team-datacard-generator](https://hantick.github.io/kill-team-datacard-generator/).
+The source is at [Hantick/kill-team-datacard-generator](https://github.com/Hantick/kill-team-datacard-generator).
 Every push to `main` builds the site for GitHub Pages. Publishing needs the repository to be public, and
 **Settings → Pages → Source** set to **GitHub Actions**. The build uses relative paths, so `dist/` also works in any
 folder of another web server.

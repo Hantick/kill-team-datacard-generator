@@ -2,7 +2,9 @@ import {
   APP_NAME, BANNER_DESCRIPTION, BANNER_NAME, FAQ, GUIDE, KILL_TEAMS, META_DESCRIPTION, PAGE_TITLE,
   SUPPORT_PHRASE, SUPPORT_URL, UNOFFICIAL,
 } from './copy';
-import { SITE_URL } from './site';
+import {
+  SHARE_IMAGE_ALT, SHARE_IMAGE_HEIGHT, SHARE_IMAGE_PATH, SHARE_IMAGE_WIDTH, SITE_URL,
+} from './site';
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -22,14 +24,23 @@ export function seoHeadTags() {
     `<meta property="og:title" content="${escapeHtml(PAGE_TITLE)}" />`,
     `<meta property="og:description" content="${escapeHtml(META_DESCRIPTION)}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(PAGE_TITLE)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(META_DESCRIPTION)}" />`,
     `<link rel="icon" href="./favicon.svg" type="image/svg+xml" />`,
   ];
   if (url) {
+    const image = absoluteUrl(SHARE_IMAGE_PATH);
     tags.push(`<link rel="canonical" href="${escapeHtml(url)}" />`);
     tags.push(`<meta property="og:url" content="${escapeHtml(url)}" />`);
+    tags.push(`<meta property="og:image" content="${escapeHtml(image)}" />`);
+    tags.push(`<meta property="og:image:secure_url" content="${escapeHtml(image)}" />`);
+    tags.push(`<meta property="og:image:type" content="image/jpeg" />`);
+    tags.push(`<meta property="og:image:width" content="${SHARE_IMAGE_WIDTH}" />`);
+    tags.push(`<meta property="og:image:height" content="${SHARE_IMAGE_HEIGHT}" />`);
+    tags.push(`<meta property="og:image:alt" content="${escapeHtml(SHARE_IMAGE_ALT)}" />`);
+    tags.push(`<meta name="twitter:image" content="${escapeHtml(image)}" />`);
+    tags.push(`<meta name="twitter:image:alt" content="${escapeHtml(SHARE_IMAGE_ALT)}" />`);
   }
   tags.push(`<script type="application/ld+json">${jsonLd()}</script>`);
   return tags.join('\n    ');
@@ -46,7 +57,10 @@ function jsonLd() {
     description: META_DESCRIPTION,
     isAccessibleForFree: true,
   };
-  if (url) app.url = url;
+  if (url) {
+    app.url = url;
+    app.image = absoluteUrl(SHARE_IMAGE_PATH);
+  }
   const faq = {
     '@type': 'FAQPage',
     mainEntity: FAQ.map(({ question, answer }) => ({
