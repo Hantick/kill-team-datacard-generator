@@ -19,6 +19,13 @@ export function EditorBanner() {
               <span className="editor-banner-icon" aria-hidden="true" />
             </span>
           </Title>
+          <Text size="sm" className="editor-banner-credit editor-banner-support">
+            If these cards help your kill team,{' '}
+            <Anchor href="https://paypal.me/hantick" target="_blank" rel="noreferrer">
+              buy the creator a coffee or beer
+            </Anchor>
+            .
+          </Text>
           <Group gap={8} className="editor-banner-credit" wrap="wrap">
             <Text size="sm" component="span">
               Made by{' '}
@@ -33,14 +40,6 @@ export function EditorBanner() {
                 Tane
               </Anchor>
               ’s work
-            </Text>
-            <Text size="sm" c="dimmed" component="span">·</Text>
-            <Text size="sm" component="span">
-              If these cards help your kill team,{' '}
-              <Anchor href="https://paypal.me/hantick" target="_blank" rel="noreferrer">
-                buy the creator a coffee or beer
-              </Anchor>
-              .
             </Text>
           </Group>
         </Container>

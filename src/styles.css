@@ -81,6 +81,14 @@
   color: #e6e8eb;
 }
 
+.editor-banner-support {
+  margin-top: 12px;
+}
+
+.editor-banner-support + .editor-banner-credit {
+  margin-top: 4px;
+}
+
 .editor-banner-credit a {
   color: rgb(240 89 33);
   font-weight: 600;
