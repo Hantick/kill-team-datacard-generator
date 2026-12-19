@@ -2,6 +2,8 @@ import { Stack, Text } from '@mantine/core';
 import { useEffect, useRef, useState } from 'react';
 
 type Props = {
+  /** Stable slot for this preview, so a collapsed card can reuse its last drawing. */
+  cacheKey: string;
   snapshot: string;
   portrait?: boolean;
   frontAlt: string;
@@ -9,13 +11,28 @@ type Props = {
   render: (snapshot: string) => Promise<string[]>;
 };
 
+/** Last successful drawing per card slot. Collapse unmounts the preview, so this outlives it. */
+const drawnCards = new Map<string, { snapshot: string; pages: string[] }>();
+
+function cachedPages(cacheKey: string, snapshot: string) {
+  const entry = drawnCards.get(cacheKey);
+  return entry?.snapshot === snapshot ? entry.pages : undefined;
+}
+
 /** Live front and, when the rules overflow, back of a printed card. */
-export function CardPreview({ snapshot, portrait, frontAlt, backAlt, render }: Props) {
-  const [pages, setPages] = useState<string[]>([]);
+export function CardPreview({ cacheKey, snapshot, portrait, frontAlt, backAlt, render }: Props) {
+  const [pages, setPages] = useState(() => cachedPages(cacheKey, snapshot) ?? []);
   const [error, setError] = useState('');
   const ticket = useRef(0);
 
   useEffect(() => {
+    const cached = cachedPages(cacheKey, snapshot);
+    if (cached) {
+      setPages(cached);
+      setError('');
+      return;
+    }
+
     const current = ++ticket.current;
     const timer = window.setTimeout(() => {
       void draw(snapshot, current);
@@ -29,6 +46,7 @@ export function CardPreview({ snapshot, portrait, frontAlt, backAlt, render }: P
       try {
         const next = await render(payload);
         if (current !== ticket.current) return;
+        drawnCards.set(cacheKey, { snapshot: payload, pages: next });
         setPages(next);
         setError('');
       } catch (problem) {
@@ -36,7 +54,7 @@ export function CardPreview({ snapshot, portrait, frontAlt, backAlt, render }: P
         setError(problem instanceof Error ? problem.message : 'Could not draw the card');
       }
     }
-  }, [snapshot, render]);
+  }, [cacheKey, snapshot, render]);
 
   return (
     <Stack gap={6} className={portrait ? 'card-preview portrait' : 'card-preview'}>

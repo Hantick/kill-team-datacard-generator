@@ -20,6 +20,7 @@ export function UnitCardPreview({ path }: { path: string }) {
   const snapshot = JSON.stringify({ unit, teamName: form.values.teamName, blackAndWhite });
   return (
     <CardPreview
+      cacheKey={path}
       snapshot={snapshot}
       frontAlt="Operative card front"
       backAlt="Operative card back"

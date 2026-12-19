@@ -19,6 +19,7 @@ export function DatacardPreview({ path }: { path: string }) {
   const card = previewDatacard(form.getInputProps(path).value, form.values.teamName);
   return (
     <CardPreview
+      cacheKey={path}
       snapshot={JSON.stringify({ card, blackAndWhite })}
       portrait
       frontAlt="Datacard front"
