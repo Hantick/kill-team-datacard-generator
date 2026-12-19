@@ -1,13 +1,13 @@
-## Buy me a coffee or beer 🍻
-<a href="https://paypal.me/hantick" target="_blank" rel="noopener noreferrer">
-    <img src="https://www.paypalobjects.com/marketing/web/logos/paypal-mark-color.svg" alt="PayPal" height="40"></a>
-
 # Kill Team Datacard Print Generator
 
 Editor for Kill Team datacards. Build a roster, then export printable cards for operatives, faction rules,
 ploys, and equipment. Cards are TCG size, 63 × 88 mm. A team is loaded from and saved to a single JSON file,
 images included. It runs entirely in the browser, so teams and images are never uploaded.
 The team open in the editor is kept in this browser, and comes back if the page is closed and opened again.
+
+## Buy me a coffee or beer 🍻
+<a href="https://paypal.me/hantick" target="_blank" rel="noopener noreferrer">
+    <img src="https://www.paypalobjects.com/marketing/web/logos/paypal-mark-color.svg" alt="PayPal" height="40"></a>
 
 React + TypeScript + Vite + Mantine. Requires a current Node.js LTS.
 
