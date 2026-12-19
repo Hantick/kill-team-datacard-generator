@@ -59,6 +59,7 @@ Rule texts, effects and descriptions understand a little formatting:
 - A line starting with `- ` is a bullet, and every new line starts a new paragraph. Line breaks in the middle of a
   sentence, as in text copied from a PDF, are ignored.
 - The team's own name is printed in orange capitals.
+- A rules table is written as a markdown table: a header row of column names, an optional separator row of dashes, then the body rows. Each row starts and ends with `|`. The header is black with white column names, and the rows alternate grey and white.
 
 ## Filling in a team with an LLM
 

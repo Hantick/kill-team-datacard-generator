@@ -116,6 +116,7 @@ Rules text markup the printer understands:
 - Each newline is a paragraph. Mid-sentence PDF wraps are rejoined when a line is long and does not look finished.
 - The team name is painted orange in capitals automatically. Do not wrap it in `**`.
 - Known weapon-rule names can be italicised in descriptions.
+- A markdown table (`| COLUMN | COLUMN |`, optional `| --- | --- |`, then body rows) is drawn as a rules table on any card: black header, white column names, striped rows.
 
 A unit with `LEADER` in `types` gets the Kill Team icon on the card. The first type is printed in orange.
 

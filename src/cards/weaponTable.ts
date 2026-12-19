@@ -34,8 +34,8 @@ export function weaponTable(
   const iconLeft = narrow ? 0.6 : 1 * scale;
   const nameGap = narrow ? 1.2 : 2.5 * scale;
   const textStyle: TextStyle = { font: fonts.body, size, color: colors.text };
-  const nameStyle: RichTextStyle = { ...textStyle, bold: fonts.bold };
-  const wrStyle: RichTextStyle = { ...textStyle, bold: fonts.bold, italic: fonts.italic };
+  const nameStyle: RichTextStyle = { ...textStyle, bold: fonts.bold, tables: false };
+  const wrStyle: RichTextStyle = { ...textStyle, bold: fonts.bold, italic: fonts.italic, tables: false };
   const headStyle: TextStyle = { ...textStyle, font: fonts.title };
 
   const rule: Block = {

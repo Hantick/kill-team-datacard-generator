@@ -12,6 +12,10 @@ export const colors = {
   /** Outline / accent for universal equipment (vs faction orange). */
   equipmentUniversal: rgb(0.48, 0.48, 0.5),
   rowStripe: rgb(0.45, 0.45, 0.45),
+  /** Shaded body row of a rules table. */
+  tableStripe: rgb(0.85, 0.86, 0.87),
+  /** Rules-table header on a black-and-white print. */
+  tableHeaderPlain: rgb(0.86, 0.86, 0.86),
   green: rgb(0.07, 0.62, 0.29),
   red: rgb(0.75, 0.18, 0.15),
   white: rgb(1, 1, 1),

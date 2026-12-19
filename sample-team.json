@@ -35,6 +35,7 @@
     "If a faction rule, ploy, or equipment card gives an action with an AP cost, keep the whole action in description.",
 
     "In rules text, \\n starts a new paragraph, a line starting with \"- \" is a bullet, and **text** is bold. Do not use other markup.",
+    "A rules table is a header row, an optional separator row of dashes, then one row per line. Each row starts and ends with |. The printer draws the column names in white on a black header.",
     "Use \\n only between paragraphs and bullets. If a sentence is broken across lines, join those lines with a space.",
     "Write the team's keyword in capitals where the rules do. Do not put ** around it.",
     "Write a quote inside text as \\\". For example, 6 inches is 6\\\".",
@@ -83,7 +84,7 @@
       "type": "factionRule",
       "name": "Cinder Walk",
       "flavorText": "",
-      "description": "Once per turning point, a friendly ASHEN WARDEN operative can perform the following unique action.\n**CINDER WALK (1AP):** Remove this operative from the killzone and set it up again within 6\" of its previous location.\nAn operative cannot perform this action while within control range of an enemy operative."
+      "description": "Once per turning point, a friendly ASHEN WARDEN operative can perform the following unique action.\n**CINDER WALK (1AP):** Remove this operative from the killzone and set it up again within 6\" of its previous location.\nAn operative cannot perform this action while within control range of an enemy operative.\nThe heat left in the ash sets how far that operative can see afterwards:\n| ASH | SEE |\n| --- | --- |\n| Cooling | 6\" |\n| Warm | 4\" |\n| Hot | 2\" |"
     }
   ],
   "units": [

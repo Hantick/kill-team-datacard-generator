@@ -24,7 +24,8 @@ const LIST_BOTTOM = HEIGHT - 3;
 /** Lays out the 63 × 88 mm card that says which operatives a team may field. */
 export function layOutOperatives(team: Team, fonts: Fonts, theme: PrintTheme): Side[] {
   const style: RichTextStyle = {
-    font: fonts.body, bold: fonts.bold, size: 2.75, color: theme.selectionInk, keyword: team.teamName,
+    font: fonts.body, bold: fonts.bold, title: fonts.title, size: 2.75, color: theme.selectionInk,
+    keyword: team.teamName, plain: theme.blackAndWhite,
   };
   const sets = team.operatives.map((set) => operativeSet(set, style));
 

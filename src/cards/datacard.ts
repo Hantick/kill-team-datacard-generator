@@ -59,10 +59,12 @@ export function layOutDatacard(
   card: Datacard, fonts: Fonts, icons: Icons, backgrounds: CardBackgrounds | undefined, theme: PrintTheme,
 ): Side[] {
   const style: RichTextStyle = {
-    font: fonts.body, bold: fonts.bold, italic: fonts.italic, size: 2.85, color: colors.text, keyword: card.teamName,
+    font: fonts.body, bold: fonts.bold, italic: fonts.italic, title: fonts.title,
+    size: 2.85, color: colors.text, keyword: card.teamName, plain: theme.blackAndWhite,
   };
   const flavor = richText(card.flavorText, CONTENT_WIDTH, {
-    font: fonts.flavor, bold: fonts.title, size: 2.95, color: colors.flavor,
+    font: fonts.flavor, bold: fonts.title, title: fonts.title, size: 2.95, color: colors.flavor,
+    plain: theme.blackAndWhite,
   });
   const description = richText(card.description, CONTENT_WIDTH, style);
   const table = weaponTable(card.weapons ?? [], fonts, icons, CONTENT_WIDTH, theme.blackAndWhite);

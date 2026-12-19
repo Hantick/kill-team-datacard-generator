@@ -1,6 +1,7 @@
 import type { Color, PDFFont } from 'pdf-lib';
 import { WEAPON_RULE_NAMES } from '../model/weaponRules';
 import { indent, keepWhole, keepWithNext, type Piece, stack } from './blocks';
+import { ruleTable } from './ruleTable';
 import { colors } from './style';
 
 export type RichTextStyle = {
@@ -12,6 +13,12 @@ export type RichTextStyle = {
   color: Color;
   /** The team keyword, printed in orange capitals. A trailing plural "s" is optional. */
   keyword?: string;
+  /** Condensed face for rules-table column names. Falls back to bold. */
+  title?: PDFFont;
+  /** Black-and-white print: light table header and dark column rules. */
+  plain?: boolean;
+  /** When false, a line of pipes stays ordinary text. Table cells set this. */
+  tables?: boolean;
 };
 
 /** Title-case action names, bolded as written (case-insensitive match). */
@@ -45,34 +52,84 @@ const SENTENCE_END = /[.:;!?]["'”’)*]*$/;
  * bullets, and **double asterisks** make text bold.
  */
 export function richText(text: string, width: number, style: RichTextStyle): Piece[] {
-  const paragraphs = splitParagraphs(text);
+  const chunks = splitChunks(text, style.tables !== false);
 
-  return paragraphs.flatMap((paragraph, i) => {
+  return chunks.flatMap((chunk, i) => {
+    const gap = i === 0 ? 0 : PARAGRAPH_GAP * style.size;
+    if (chunk.kind === 'table') {
+      const parts = ruleTable(chunk.columns, chunk.rows, width, style);
+      if (parts.length === 0) return [];
+      const [first, ...rest] = parts;
+      return [{ ...first, gap }, ...rest];
+    }
+    const paragraph = chunk.text;
     const isBullet = BULLET.test(paragraph);
-    const followsBullet = i > 0 && BULLET.test(paragraphs[i - 1]);
-    const gap = i === 0 || (isBullet && followsBullet) ? 0 : PARAGRAPH_GAP * style.size;
+    const previous = chunks[i - 1];
+    const followsBullet = previous?.kind === 'text' && BULLET.test(previous.text);
     const parts = isBullet
       ? bullet(paragraph.replace(BULLET, ''), width, style)
       : lines(paragraph, width, style);
     if (parts.length === 0) return [];
     const [first, ...rest] = parts;
-    const pieces = [{ ...first, gap }, ...rest];
+    const pieces = [{ ...first, gap: i === 0 || (isBullet && followsBullet) ? 0 : gap }, ...rest];
     // Such as "you can do one of the following:".
-    return paragraph.endsWith(':') && i < paragraphs.length - 1 ? keepWithNext(pieces) : pieces;
+    const next = chunks[i + 1];
+    return paragraph.endsWith(':') && next ? keepWithNext(pieces) : pieces;
   });
 }
 
-function splitParagraphs(text: string): string[] {
-  const paragraphs: string[] = [];
+type Chunk =
+  | { kind: 'text'; text: string }
+  | { kind: 'table'; columns: string[]; rows: string[][] };
+
+function splitChunks(text: string, tables: boolean): Chunk[] {
+  const chunks: Chunk[] = [];
   let previous = '';
+  let tableLines: string[] = [];
+
+  const flushTable = () => {
+    const table = parseTable(tableLines);
+    tableLines = [];
+    if (table) chunks.push(table);
+  };
+
   for (const line of text.replace(/\\n/g, '\n').split('\n').map((l) => l.trim())) {
+    if (tables && isTableLine(line)) {
+      tableLines.push(line);
+      previous = '';
+      continue;
+    }
+    flushTable();
     const continues = previous.length >= WRAPPED_LINE_LENGTH && !BULLET.test(line)
       && (!SENTENCE_END.test(previous) || /^\p{Ll}/u.test(line));
-    if (line && continues) paragraphs[paragraphs.length - 1] += ` ${line}`;
-    else if (line) paragraphs.push(line);
+    if (line && continues && chunks.at(-1)?.kind === 'text') {
+      const last = chunks[chunks.length - 1];
+      if (last.kind === 'text') last.text += ` ${line}`;
+    } else if (line) chunks.push({ kind: 'text', text: line });
     previous = line;
   }
-  return paragraphs;
+  flushTable();
+  return chunks;
+}
+
+/** A markdown row: starts with a pipe and has at least two cells. */
+const isTableLine = (line: string) => line.startsWith('|') && line.slice(1).includes('|');
+
+function tableCells(line: string): string[] {
+  return line.replace(/^\|/, '').replace(/\|$/, '').split('|').map((cell) => cell.trim());
+}
+
+const isSeparator = (cells: string[]) =>
+  cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+
+function parseTable(lines: string[]): Chunk | undefined {
+  const rows = lines.map(tableCells).filter((cells) => !isSeparator(cells));
+  if (rows.length === 0) return undefined;
+  const [columns, ...body] = rows;
+  const width = columns.length;
+  if (width < 2) return undefined;
+  const fit = (row: string[]) => columns.map((_, i) => row[i] ?? '');
+  return { kind: 'table', columns, rows: body.map(fit) };
 }
 
 function bullet(text: string, width: number, style: RichTextStyle): Piece[] {

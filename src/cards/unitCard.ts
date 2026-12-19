@@ -161,7 +161,8 @@ function drawFooter(surface: Surface, unit: Unit, { fonts, backgrounds, theme }:
 
 function body(unit: Unit, { fonts, icons, teamName, theme }: UnitCardAssets): Piece[] {
   const style: RichTextStyle = {
-    font: fonts.body, bold: fonts.bold, size: 2.1, color: colors.text, keyword: teamName,
+    font: fonts.body, bold: fonts.bold, title: fonts.title, size: 2.1, color: colors.text, keyword: teamName,
+    plain: theme.blackAndWhite,
   };
   // Larger title + body for PDF readability; lighter Regular; WR dictionary names italic.
   const abilityStyle: RichTextStyle = {
